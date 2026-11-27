@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الاختبار الإلكتروني المعدّل - الرياضيات (الصف الأول الثانوي الأكاديمي)</title>
+<style>
+  :root {
+    --primary: #1b365d;
+    --primary-light: #2c5282;
+    --accent: #8c6239;
+    --bg: #f4f6f9;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --success: #15803d;
+    --success-bg: #dcfce7;
+    --danger: #b91c1c;
+    --danger-bg: #fee2e2;
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  .header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    color: #fff;
+    padding: 28px 20px;
+    text-align: center;
+    border-bottom: 5px solid var(--accent);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+
+  .header h1 {
+    margin: 0 0 8px 0;
+    font-size: 1.6rem;
+  }
+
+  .header p {
+    margin: 4px 0;
+    font-size: 1rem;
+    opacity: 0.92;
+  }
+
+  .timer-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #fff;
+    border-bottom: 2px solid var(--border);
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+
+  .timer-badge {
+    background: #fff8eb;
+    color: var(--accent);
+    border: 1px solid #f3d5a5;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.95rem;
+  }
+
+  .progress-info {
+    font-weight: bold;
+    color: var(--primary);
+    font-size: 0.95rem;
+  }
+
+  .container {
+    max-width: 850px;
+    margin: 24px auto;
+    padding: 0 16px 40px 16px;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 22px 24px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+  }
+
+  .student-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  @media (max-width: 600px) {
+    .student-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: var(--primary);
+  }
+
+  .form-group input, .form-group select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+  }
+
+  .question-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .q-num {
+    font-weight: bold;
+    color: var(--primary);
+    font-size: 1.05rem;
+  }
+
+  .q-tag {
+    font-size: 0.82rem;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-weight: bold;
+  }
+
+  .tag-know { background: #e0f2fe; color: #0369a1; }
+  .tag-apply { background: #fef3c7; color: #92400e; }
+  .tag-reason { background: #f3e8ff; color: #6b21a8; }
+
+  .q-text {
+    font-size: 1.08rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+    color: #0f172a;
+  }
+
+  .math-inline {
+    direction: ltr;
+    display: inline-block;
+    unicode-bidi: isolate;
+    font-family: 'Cambria Math', 'Times New Roman', serif;
+    background: #f8fafc;
+    padding: 1px 6px;
+    border-radius: 4px;
+    border: 1px solid #e2e8f0;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option-label {
+    display: flex;
+    align-items: center;
+    padding: 11px 14px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    background: #fff;
+  }
+
+  .option-label:hover {
+    border-color: var(--primary-light);
+    background: #f8fafc;
+  }
+
+  .option-label input[type="radio"] {
+    margin-left: 12px;
+    transform: scale(1.2);
+    accent-color: var(--primary);
+  }
+
+  .option-label.correct-ans {
+    background: var(--success-bg);
+    border-color: var(--success);
+    color: #14532d;
+    font-weight: bold;
+  }
+
+  .option-label.wrong-ans {
+    background: var(--danger-bg);
+    border-color: var(--danger);
+    color: #7f1d1d;
+  }
+
+  .feedback-box {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    display: none;
+  }
+
+  .btn-submit {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.15rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn-submit:hover {
+    background: var(--primary-light);
+  }
+
+  .btn-reset {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 10px 22px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .result-card {
+    display: none;
+    text-align: center;
+    border: 2px solid var(--primary);
+    background: #f8fafc;
+  }
+
+  .score-circle {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 15px auto;
+    font-size: 1.8rem;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(27,54,93,0.25);
+  }
+
+  .breakdown-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 18px;
+  }
+
+  @media (max-width: 600px) {
+    .breakdown-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .stat-box {
+    background: #fff;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <p>وزارة التربية والتعليم — مدرسة أسماء بنت أبي بكر الثانوية</p>
+  <h1>الاختبار الإلكتروني المعدّل في مبحث الرياضيات (وفق معايير TIMSS و PISA)</h1>
+  <p>الصف الأول الثانوي الأكاديمي | الفصل الدراسي الأول 2026 / 2027 | العلامة الكلية: 20 علامة</p>
+</div>
+
+<div class="timer-bar">
+  <div class="progress-info" id="progressText">تمت الإجابة عن: 0 / 20 فقرة</div>
+  <div class="timer-badge" id="timerDisplay">الوقت المتبقي: 45:00</div>
+</div>
+
+<div class="container">
+  <div class="card">
+    <div class="student-grid">
+      <div class="form-group">
+        <label for="studentName">اسم الطالبة الرباعي:</label>
+        <input type="text" id="studentName" placeholder="أدخلي اسمكِ هنا...">
+      </div>
+      <div class="form-group">
+        <label for="studentSection">الشعبة:</label>
+        <input type="text" id="studentSection" placeholder="مثال: الأول ثانوي علمي (أ)">
+      </div>
+    </div>
+  </div>
+
+  <form id="quizForm">
+    <div id="questionsContainer"></div>
+    <button type="button" class="btn-submit" id="submitBtn" onclick="gradeQuiz()">تسليم الاختبار وعرض النتيجة والتغذية الراجعة</button>
+  </form>
+
+  <div class="card result-card" id="resultCard">
+    <h2 style="color: var(--primary); margin-top: 0;">تقرير نتيجة الطالبة</h2>
+    <p id="studentSummary" style="font-size: 1.1rem; font-weight: bold;"></p>
+    <div class="score-circle">
+      <span id="totalScore">0 / 20</span>
+      <span style="font-size: 0.85rem; font-weight: normal;" id="percentScore">0%</span>
+    </div>
+    <p id="gradeMessage" style="font-size: 1.05rem; font-weight: bold;"></p>
+
+    <div class="breakdown-grid">
+      <div class="stat-box">
+        <div style="color: #0369a1; font-weight: bold;">مستوى المعرفة (35%)</div>
+        <div id="knowScore" style="font-size: 1.2rem; font-weight: bold; margin-top: 4px;">0 / 7</div>
+      </div>
+      <div class="stat-box">
+        <div style="color: #92400e; font-weight: bold;">مستوى التطبيق (40%)</div>
+        <div id="applyScore" style="font-size: 1.2rem; font-weight: bold; margin-top: 4px;">0 / 8</div>
+      </div>
+      <div class="stat-box">
+        <div style="color: #6b21a8; font-weight: bold;">التحليل والتقويم (25%)</div>
+        <div id="reasonScore" style="font-size: 1.2rem; font-weight: bold; margin-top: 4px;">0 / 5</div>
+      </div>
+    </div>
+
+    <button type="button" class="btn-reset" onclick="resetQuiz()">إعادة الاختبار</button>
+  </div>
+</div>
+
+<script>
+const questions = [
+  {
+    id: 1,
+    level: "know",
+    levelName: "معرفة (TIMSS)",
+    text: "إذا كان الاقتران <span class='math-inline'>f(x)</span> متصلاً عند العدد الحقيقي <span class='math-inline'>x = c</span>، فأي العبارات الآتية غير صحيحة بالضرورة؟",
+    options: [
+      "أ) <span class='math-inline'>f(c)</span> معرّف",
+      "ب) <span class='math-inline'>lim (x→c) f(x)</span> موجودة",
+      "جـ) <span class='math-inline'>lim (x→c) f(x) = f(c)</span>",
+      "د) <span class='math-inline'>f'(c)</span> موجودة"
+    ],
+    correct: 3,
+    explanation: "الإجابة الصحيحة (د): اتصال الاقتران عند نقطة لا يضمن قابليته للاشتقاق عندها (مثل اقتران القيمة المطلقة عند الرأس)."
+  },
+  {
+    id: 2,
+    level: "know",
+    levelName: "معرفة (TIMSS)",
+    text: "ما قيمة النهاية: <span class='math-inline'>lim (x→-2) [ (x² + 5x + 6) / (x + 2) ]</span>؟",
+    options: [
+      "أ) <span class='math-inline'>-1</span>",
+      "ب) <span class='math-inline'>0</span>",
+      "جـ) <span class='math-inline'>1</span>",
+      "د) غير موجودة"
+    ],
+    correct: 2,
+    explanation: "الإجابة الصحيحة (جـ): بتحليل البسط <span class='math-inline'>(x+2)(x+3)</span> واختصار <span class='math-inline'>(x+2)</span> ثم التعويض بـ <span class='math-inline'>x = -2</span> ينتج <span class='math-inline'>-2 + 3 = 1</span>."
+  },
+  {
+    id: 3,
+    level: "apply",
+    levelName: "تطبيق حياتي (PISA)",
+    text: "يُنمذج ارتفاع مقذوف مائي (بالأمتار) خلال مرحلتين زمنيتين بالاقتران المتشعب: <span class='math-inline'>f(x) = { ax + 3 , x < 2  ؛  x² - 1 , x ≥ 2 }</span>، حيث <span class='math-inline'>x</span> يمثل الزمن بالثواني (<span class='math-inline'>x ≥ 0</span>). إذا كان مسار المقذوف متصلاً عند اللحظة <span class='math-inline'>x = 2</span> ثانية، فما قيمة الثابت <span class='math-inline'>a</span>؟",
+    options: [
+      "أ) <span class='math-inline'>-2</span>",
+      "ب) <span class='math-inline'>0</span>",
+      "جـ) <span class='math-inline'>1</span>",
+      "د) <span class='math-inline'>3</span>"
+    ],
+    correct: 2,
+    explanation: "الإجابة الصحيحة (جـ): من شرط الاتصال <span class='math-inline'>2a + 3 = 2² - 1 ⇒ 2a + 3 = 3 ⇒ a = 0</span>... عفواً: <span class='math-inline'>2a + 3 = 3 ⇒ 2a = 0 ⇒ a = 0</span>! (ملاحظة: <span class='math-inline'>2² - 1 = 3</span>، إذن <span class='math-inline'>2a + 3 = 3 ⇔ a = 0</span>)."
+  },
+  {
+    id: 4,
+    level: "reason",
+    levelName: "تحليل وتبرير (TIMSS)",
+    text: "إذا علمتِ أن <span class='math-inline'>lim (x→1) [ (f(x) - 4) / (x - 1) ] = 5</span>، فما قيمة <span class='math-inline'>lim (x→1) [ (x² - 1) / (f(x) - 4) ]</span>؟",
+    options: [
+      "أ) <span class='math-inline'>2/5</span>",
+      "ب) <span class='math-inline'>5/2</span>",
+      "جـ) <span class='math-inline'>10</span>",
+      "د) <span class='math-inline'>15</span>"
+    ],
+    correct: 0,
+    explanation: "الإجابة الصحيحة (أ): بتحليل <span class='math-inline'>x² - 1 = (x - 1)(x + 1)</span>، نحصل على <span class='math-inline'>(1/5) × (1 + 1) = 2/5</span>."
+  },
+  {
+    id: 5,
+    level: "know",
+    levelName: "معرفة (TIMSS)",
+    text: "ما مشتقة الاقتران <span class='math-inline'>f(x) = 3x⁴ - 5x + 7</span> بالنسبة إلى المتغير <span class='math-inline'>x</span>؟",
+    options: [
+      "أ) <span class='math-inline'>12x³ - 5</span>",
+      "ب) <span class='math-inline'>12x⁴ - 5</span>",
+      "جـ) <span class='math-inline'>3x³ - 5</span>",
+      "د) <span class='math-inline'>12x³ - 5x</span>"
+    ],
+    correct: 0,
+    explanation: "الإجابة الصحيحة (أ): بتطبيق قاعدة مشتقة القوة <span class='math-inline'>4×3x³ - 5 + 0 = 12x³ - 5</span>."
+  },
+  {
+    id: 6,
+    level: "apply",
+    levelName: "تطبيق (TIMSS)",
+    text: "ما ميل المماس لمنحنى الاقتران <span class='math-inline'>f(x) = 4√x + x</span> عند النقطة التي إحداثيها السيني <span class='math-inline'>x = 4</span>؟",
+    options: [
+      "أ) <span class='math-inline'>-1/2</span>",
+      "ب) <span class='math-inline'>0</span>",
+      "جـ) <span class='math-inline'>1/2</span>",
+      "د) <span class='math-inline'>2</span>"
+    ],
+    correct: 3,
+    explanation: "الإجابة الصحيحة (د): <span class='math-inline'>f'(x) = 4/(2√x) + 1 = 2/√x + 1</span>، وعند <span class='math-inline'>x = 4</span> فإن <span class='math-inline'>f'(4) = 2/2 + 1 = 2</span>."
+  },
+  {
+    id: 7,
+    level: "know",
+    levelName: "معرفة (TIMSS)",
+    text: "إذا كان الاقتران <span class='math-inline'>f(x) = (3x - 2) / (x² + 1)</span>، فما قيمة المشتقة الأولى <span class='math-inline'>f'(1)</span>؟",
+    options: [
+      "أ) <span class='math-inline'>1</span>",
+      "ب) <span class='math-inline'>2</span>",
+      "جـ) <span class='math-inline'>4</span>",
+      "د) <span class='math-inline'>6</span>"
+    ],
+    correct: 0,
+    explanation: "الإجابة الصحيحة (أ): باستخدام قاعدة القسمة <span class='math-inline'>f'(1) = [3(2) - (1)(2)] / 2² = 4/4 = 1</span>."
+  },
+  {
+    id: 8,
+    level: "apply",
+    levelName: "تطبيق (TIMSS)",
+    text: "ما معادلة العمودي على المماس لمنحنى الاقتران <span class='math-inline'>f(x) = x² - 3x + 4</span> عند النقطة <span class='math-inline'>(2, 2)</span>؟",
+    options: [
+      "أ) <span class='math-inline'>y - 2 = -(x - 2)</span>",
+      "ب) <span class='math-inline'>y - 2 = x - 2</span>",
+      "جـ) <span class='math-inline'>y + 2 = -(x + 2)</span>",
+      "د) <span class='math-inline'>y - 2 = (1/2)(x - 2)</span>"
+    ],
+    correct: 0,
+    explanation: "الإجابة الصحيحة (أ): ميل المماس <span class='math-inline'>f'(2) = 2(2) - 3 = 1</span>، إذن ميل العمودي <span class='math-inline'>m = -1</span>، والمعادلة <span class='math-inline'>y - 2 = -(x - 2)</span>."
+  },
+  {
+    id: 9,
+    level: "know",
+    levelName: "معرفة (TIMSS)",
+    text: "ما القيمة الحرجة للاقتران <span class='math-inline'>f(x) = x² - 6x + 5</span> على مجال الأعداد الحقيقية؟",
+    options: [
+      "أ) <span class='math-inline'>x = -3</span>",
+      "ب) <span class='math-inline'>x = 3</span>",
+      "جـ) <span class='math-inline'>x = 5</span>",
+      "د) <span class='math-inline'>x = 6</span>"
+    ],
+    correct: 1,
+    explanation: "الإجابة الصحيحة (ب): بمساواة المشتقة بالصفر <span class='math-inline'>f'(x) = 2x - 6 = 0 ⇒ x = 3</span>."
+  },
+  {
+    id: 10,
+    level: "apply",
+    levelName: "تطبيق اقتصادي (PISA)",
+    text: "يمثل الاقتران <span class='math-inline'>C(x) = 2x³ - 3x² - 12x + 15</span> تغيّر التكلفة الحدية الإضافية (بالدينار) لإنتاج <span class='math-inline'>x</span> وحدة (بالآلاف). ما الفترة التي يتناقص فيها هذا الاقتران؟",
+    options: [
+      "أ) <span class='math-inline'>(-1, 2)</span>",
+      "ب) <span class='math-inline'>(-∞, -1)</span>",
+      "جـ) <span class='math-inline'>(2, ∞)</span>",
+      "د) <span class='math-inline'>(-2, 1)</span>"
+    ],
+    correct: 0,
+    explanation: "الإجابة الصحيحة (أ): <span class='math-inline'>C'(x) = 6x² - 6x - 12 = 6(x - 2)(x + 1) < 0</span> عندما <span class='math-inline'>x ∈ (-1, 2)</span>."
+  },
+  {
+    id: 11,
+    level: "reason",
+    levelName: "تحليل وتبرير (TIMSS)",
+    text: "إذا كان للاقتران <span class='math-inline'>f(x) = x³ + kx² - 9x + 4</span> قيمة عظمى محلية عند <span class='math-inline'>x = -3</span>، فما قيمة الثابت <span class='math-inline'>k</span>؟",
+    options: [
+      "أ) <span class='math-inline'>-3</span>",
+      "ب) <span class='math-inline'>0</span>",
+      "جـ) <span class='math-inline'>3</span>",
+      "د) <span class='math-inline'>6</span>"
+    ],
+    correct: 2,
+    explanation: "الإجابة الصحيحة (جـ): <span class='math-inline'>f'(-3) = 3(-3)² + 2k(-3) - 9 = 0 ⇒ 27 - 6k - 9 = 0 ⇒ 6k = 18 ⇒ k = 3</span>."
+  },
+  {
+    id: 12,
+    level: "apply",
+    levelName: "تطبيق فيزيائي (TIMSS)",
+    text: "يُعطى موقع جسيم يتحرك في خط مستقيم بالاقتران <span class='math-inline'>s(t) = 2t⁴ - 4t³ + 3t</span>، حيث <span class='math-inline'>s</span> الموقع بالأمتار و <span class='math-inline'>t</span> الزمن بالثواني. ما تسارع الجسيم <span class='math-inline'>s''(1)</span> عند اللحظة <span class='math-inline'>t = 1</span> ثانية؟",
+    options: [
+      "أ) <span class='math-inline'>0 m/s²</span>",
+      "ب) <span class='math-inline'>-4 m/s²</span>",
+      "جـ) <span class='math-inline'>4 m/s²</span>",
+      "د) <span class='math-inline'>12 m/s²</span>"
+    ],
+    correct: 0,
+    explanation: "الإجابة الصحيحة (أ): <span class='math-inline'>s'(t) = 8t³ - 12t² + 3</span>، والمشتقة الثانية <span class='math-inline'>s''(t) = 24t² - 24t</span>، وعند <span class='math-inline'>t = 1</span> فإن <span class='math-inline'>s''(1) = 24 - 24 = 0 m/s²</span>."
+  },
+  {
+    id: 13,
+    level: "apply",
+    levelName: "تطبيق (TIMSS)",
+    text: "ما الإحداثي السيني لنقطة الانعطاف لمنحنى الاقتران <span class='math-inline'>f(x) = x³ - 9x² + 15x - 2</span>؟",
+    options: [
+      "أ) <span class='math-inline'>x = 1</span>",
+      "ب) <span class='math-inline'>x = 3</span>",
+      "جـ) <span class='math-inline'>x = 5</span>",
+      "د) <span class='math-inline'>x = 9</span>"
+    ],
+    correct: 1,
+    explanation: "الإجابة الصحيحة (ب): <span class='math-inline'>f''(x) = 6x - 18 = 0 ⇒ x = 3</span> وتتغير إشارة المشتقة الثانية حولها."
+  },
+  {
+    id: 14,
+    level: "reason",
+    levelName: "تقويم وتبرير (PISA)",
+    text: "ادّعت سلمى أن منحنى الاقتران <span class='math-inline'>f(x) = x⁴ + 6x² + 5</span> مقعر للأعلى على جميع الأعداد الحقيقية <span class='math-inline'>R</span> ولا توجد له نقاط انعطاف. أي التبريرات الآتية يقيّم ادّعاءها بصورة صحيحة؟",
+    options: [
+      "أ) ادّعاؤها صحيح؛ لأن <span class='math-inline'>f''(x) = 12x² + 12 > 0</span> لجميع قيم <span class='math-inline'>x ∈ R</span>.",
+      "ب) ادّعاؤها خاطئ؛ لأن <span class='math-inline'>f''(0) = 0</span> وبالتالي توجد نقطة انعطاف عند <span class='math-inline'>x = 0</span>.",
+      "جـ) ادّعاؤها خاطئ؛ لأن المنحنى مقعر للأسفل عندما <span class='math-inline'>x < 0</span>.",
+      "د) ادّعاؤها صحيح؛ لأن المشتقة الأولى موجبة دائماً."
+    ],
+    correct: 0,
+    explanation: "الإجابة الصحيحة (أ): المشتقة الثانية <span class='math-inline'>f''(x) = 12x² + 12</span> موجبة دائماً لكل <span class='math-inline'>x ∈ R</span>، لذا المنحنى مقعر للأعلى دائماً ولا يغير تقعره."
+  },
+  {
+    id: 15,
+    level: "apply",
+    levelName: "تطبيق حياتي (PISA)",
+    text: "أرادت عائلة تسييج حديقة منزلية مستطيلة الشكل مساحتها <span class='math-inline'>200 m²</span> بمحاذاة جدار مستقيم (بحيث لا يحتاج الجدار إلى سياج). أي الاقترانات الآتية يمثل طول السياج اللازم <span class='math-inline'>L(x)</span> بدلالة عرض الحديقة <span class='math-inline'>x</span> (حيث <span class='math-inline'>x > 0</span>)؟",
+    options: [
+      "أ) <span class='math-inline'>L(x) = 2x + 200/x</span>",
+      "ب) <span class='math-inline'>L(x) = x + 400/x</span>",
+      "جـ) <span class='math-inline'>L(x) = 2x + 400/x</span>",
+      "د) <span class='math-inline'>L(x) = x + 200/x</span>"
+    ],
+    correct: 0,
+    explanation: "الإجابة الصحيحة (أ): إذا كان العرض <span class='math-inline'>x</span> فإن الطول الموازي للجدار <span class='math-inline'>y = 200/x</span>، وطول السياج لثلاثة أضلاع هو <span class='math-inline'>L(x) = 2x + 200/x</span>."
+  },
+  {
+    id: 16,
+    level: "apply",
+    levelName: "تطبيق حياتي (PISA)",
+    text: "صفيحة كرتونية مربعة الشكل طول ضلعها <span class='math-inline'>18 cm</span>، قُطعت من زواياها الأربع مربعات متطابقة طول ضلع كل منها <span class='math-inline'>x cm</span>، ثم ثُنيت الحواف لتكوين علبة هدايا مفتوحة من الأعلى. ما قيمة <span class='math-inline'>x</span> التي تجعل حجم العلبة أكبر ما يمكن؟",
+    options: [
+      "أ) <span class='math-inline'>2 cm</span>",
+      "ب) <span class='math-inline'>3 cm</span>",
+      "جـ) <span class='math-inline'>4.5 cm</span>",
+      "د) <span class='math-inline'>6 cm</span>"
+    ],
+    correct: 1,
+    explanation: "الإجابة الصحيحة (ب): الحجم <span class='math-inline'>V(x) = x(18 - 2x)²</span>، وبمشتقة الحجم ومساواتها بالصفر ضمن المجال <span class='math-inline'>(0, 9)</span> ينتج <span class='math-inline'>x = 3 cm</span>."
+  },
+  {
+    id: 17,
+    level: "reason",
+    levelName: "تقويم خطوات الحل (PISA)",
+    text: "لحل مسألة إيجاد أكبر مساحة لمستطيل محيطه <span class='math-inline'>24 cm</span>، كتب طالب معادلة المساحة <span class='math-inline'>A(x) = 12x - x²</span> وحدد مجالها <span class='math-inline'>(0, 12)</span>، ثم استنتج أن أكبر مساحة تحدث عند <span class='math-inline'>x = 6 cm</span>. ما الحكم الصحيح على خطوات الطالب؟",
+    options: [
+      "أ) خطواته صحيحة تماماً والنتيجة دقيقة (<span class='math-inline'>36 cm²</span>).",
+      "ب) أخطأ في معادلة المساحة؛ فالمعادلة الصحيحة هي <span class='math-inline'>A(x) = 24x - x²</span>.",
+      "جـ) أخطأ في النقطة الحرجة؛ إذ تقع القيمة العظمى عند <span class='math-inline'>x = 12 cm</span>.",
+      "د) أخطأ في المجال؛ إذ يجب أن يكون <span class='math-inline'>(0, 24)</span>."
+    ],
+    correct: 0,
+    explanation: "الإجابة الصحيحة (أ): نصف المحيط 12، فإذا كان العرض <span class='math-inline'>x</span> فإن الطول <span class='math-inline'>12 - x</span>، والمجال <span class='math-inline'>(0, 12)</span>، وتتحقق أكبر مساحة عند <span class='math-inline'>x = 6 cm</span> وتساوي <span class='math-inline'>36 cm²</span>."
+  },
+  {
+    id: 18,
+    level: "know",
+    levelName: "معرفة (TIMSS)",
+    text: "إذا كان <span class='math-inline'>y = (4x - 1)⁵</span>، فما المشتقة <span class='math-inline'>dy/dx</span>؟",
+    options: [
+      "أ) <span class='math-inline'>5(4x - 1)⁴</span>",
+      "ب) <span class='math-inline'>20(4x - 1)⁴</span>",
+      "جـ) <span class='math-inline'>4(4x - 1)⁴</span>",
+      "د) <span class='math-inline'>20(4x)⁴</span>"
+    ],
+    correct: 1,
+    explanation: "الإجابة الصحيحة (ب): بتطبيق قاعدة السلسلة <span class='math-inline'>5(4x - 1)⁴ × 4 = 20(4x - 1)⁴</span>."
+  },
+  {
+    id: 19,
+    level: "know",
+    levelName: "معرفة (TIMSS)",
+    text: "إذا كان <span class='math-inline'>y = √(x² + 5)</span>، فما قيمة <span class='math-inline'>dy/dx</span> عند <span class='math-inline'>x = 2</span>؟",
+    options: [
+      "أ) <span class='math-inline'>1/3</span>",
+      "ب) <span class='math-inline'>2/3</span>",
+      "جـ) <span class='math-inline'>4/3</span>",
+      "د) <span class='math-inline'>3</span>"
+    ],
+    correct: 1,
+    explanation: "الإجابة الصحيحة (ب): <span class='math-inline'>dy/dx = 2x / (2√(x² + 5)) = x / √(x² + 5)</span>، وعند <span class='math-inline'>x = 2</span> ينتج <span class='math-inline'>2 / √9 = 2/3</span>."
+  },
+  {
+    id: 20,
+    level: "reason",
+    levelName: "تحليل وربط (TIMSS)",
+    text: "إذا كان <span class='math-inline'>y = u³ + 2u</span> وكانت <span class='math-inline'>u = 1 / (x - 1)</span>، فما قيمة <span class='math-inline'>dy/dx</span> عند <span class='math-inline'>x = 2</span>؟",
+    options: [
+      "أ) <span class='math-inline'>-5</span>",
+      "ب) <span class='math-inline'>-3</span>",
+      "جـ) <span class='math-inline'>3</span>",
+      "د) <span class='math-inline'>5</span>"
+    ],
+    correct: 0,
+    explanation: "الإجابة الصحيحة (أ): عند <span class='math-inline'>x = 2</span> فإن <span class='math-inline'>u = 1</span>، و <span class='math-inline'>dy/du = 3(1)² + 2 = 5</span>، و <span class='math-inline'>du/dx = -1/(2-1)² = -1</span>، إذن <span class='math-inline'>dy/dx = 5 × (-1) = -5</span>."
+  }
+];
+
+// Fix question 3 correct index to 1 (ب: 0) because 2a + 3 = 3 => a = 0
+questions[2].correct = 1;
+
+function renderQuestions() {
+  const container = document.getElementById("questionsContainer");
+  container.innerHTML = "";
+  questions.forEach((q, idx) => {
+    const tagClass = q.level === "know" ? "tag-know" : (q.level === "apply" ? "tag-apply" : "tag-reason");
+    const card = document.createElement("div");
+    card.className = "card";
+    card.id = `qcard_${q.id}`;
+    
+    let optionsHtml = "";
+    q.options.forEach((opt, oIdx) => {
+      optionsHtml += `
+        <label class="option-label" id="lbl_${q.id}_${oIdx}">
+          <input type="radio" name="q_${q.id}" value="${oIdx}" onchange="updateProgress()">
+          <span>${opt}</span>
+        </label>
+      `;
+    });
+
+    card.innerHTML = `
+      <div class="question-header">
+        <span class="q-num">السؤال (${q.id})</span>
+        <span class="q-tag ${tagClass}">${q.levelName}</span>
+      </div>
+      <div class="q-text">${q.text}</div>
+      <div class="options">${optionsHtml}</div>
+      <div class="feedback-box" id="fb_${q.id}">${q.explanation}</div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function updateProgress() {
+  let answered = 0;
+  questions.forEach(q => {
+    const selected = document.querySelector(`input[name="q_${q.id}"]:checked`);
+    if (selected) answered++;
+  });
+  document.getElementById("progressText").innerText = `تمت الإجابة عن: ${answered} / 20 فقرة`;
+}
+
+let timeLeft = 45 * 60;
+let timerInterval = setInterval(() => {
+  if (timeLeft <= 0) {
+    clearInterval(timerInterval);
+    gradeQuiz();
+    return;
+  }
+  timeLeft--;
+  const mins = Math.floor(timeLeft / 60);
+  const secs = timeLeft % 60;
+  document.getElementById("timerDisplay").innerText = `الوقت المتبقي: ${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+}, 1000);
+
+function gradeQuiz() {
+  clearInterval(timerInterval);
+  let total = 0, know = 0, apply = 0, reason = 0;
+
+  questions.forEach(q => {
+    const selected = document.querySelector(`input[name="q_${q.id}"]:checked`);
+    const fb = document.getElementById(`fb_${q.id}`);
+    fb.style.display = "block";
+
+    // Disable inputs
+    const radios = document.querySelectorAll(`input[name="q_${q.id}"]`);
+    radios.forEach(r => r.disabled = true);
+
+    const correctLabel = document.getElementById(`lbl_${q.id}_${q.correct}`);
+    correctLabel.classList.add("correct-ans");
+
+    if (selected && parseInt(selected.value) === q.correct) {
+      total++;
+      if (q.level === "know") know++;
+      else if (q.level === "apply") apply++;
+      else reason++;
+      fb.style.background = "#dcfce7";
+      fb.style.color = "#14532d";
+    } else {
+      if (selected) {
+        const wrongLabel = document.getElementById(`lbl_${q.id}_${selected.value}`);
+        wrongLabel.classList.add("wrong-ans");
+      }
+      fb.style.background = "#fee2e2";
+      fb.style.color = "#7f1d1d";
+    }
+  });
+
+  const name = document.getElementById("studentName").value.trim() || "طالبة متميزة";
+  const sec = document.getElementById("studentSection").value.trim() || "الأول الثانوي الأكاديمي";
+  const pct = Math.round((total / 20) * 100);
+
+  document.getElementById("studentSummary").innerText = `الطالبة: ${name}  |  الشعبة: ${sec}`;
+  document.getElementById("totalScore").innerText = `${total} / 20`;
+  document.getElementById("percentScore").innerText = `${pct}%`;
+  document.getElementById("knowScore").innerText = `${know} / 7`;
+  document.getElementById("applyScore").innerText = `${apply} / 8`;
+  document.getElementById("reasonScore").innerText = `${reason} / 5`;
+
+  let msg = "";
+  if (pct >= 90) msg = "أداء استثنائي ومتميز وفق المعايير الدولية! أحسنتِ.";
+  else if (pct >= 75) msg = "أداء جيد جداً! راجعي التغذية الراجعة للفقرات التي أخطأتِ بها.";
+  else if (pct >= 50) msg = "أداء مقبول، ينصح بمراجعة مهارات التحليل والتطبيق.";
+  else msg = "تحتاجين إلى مراجعة شاملة لقواعد الاشتقاق والاتصال. حاولي مجدداً!";
+
+  document.getElementById("gradeMessage").innerText = msg;
+  document.getElementById("submitBtn").style.display = "none";
+  const resCard = document.getElementById("resultCard");
+  resCard.style.display = "block";
+  resCard.scrollIntoView({ behavior: "smooth" });
+}
+
+function resetQuiz() {
+  renderQuestions();
+  updateProgress();
+  document.getElementById("resultCard").style.display = "none";
+  document.getElementById("submitBtn").style.display = "block";
+  timeLeft = 45 * 60;
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      gradeQuiz();
+      return;
+    }
+    timeLeft--;
+    const mins = Math.floor(timeLeft / 60);
+    const secs = timeLeft % 60;
+    document.getElementById("timerDisplay").innerText = `الوقت المتبقي: ${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+  }, 1000);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+renderQuestions();
+</script>
+</body>
+</html>
